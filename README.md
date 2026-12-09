@@ -29,8 +29,24 @@ household-ledger/
 └── src/
     ├── main/
     │   └── java/
+    │       └── com/
+    │           └── ledger/
+    │               ├── Main.java
+    │               ├── model/                              (거래 데이터 관련 클래스)
+    │               │   ├── Category.java
+    │               │   ├── Transaction.java
+    │               │   └── TransactionType.java
+    │               ├── repository/                         (데이터 저장 및 불러오기)
+    │               │   └── TransactionRepository.java
+    │               ├── service/                            (거래 관리 및 통계 로직)
+    │               │   ├── LedgerService.java
+    │               │   └── StatisticsService.java
+    │               └── util/                               (입력 검증 및 공통 유틸리티)
+    │                   └── InputUtil.java
     └── test/
         └── java/
+            └── com/
+                └── ledger/
 ```
 
 ## 5. 개발 진행 상황

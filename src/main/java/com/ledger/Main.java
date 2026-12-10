@@ -33,6 +33,9 @@ public class Main {
                     case 2:
                         ledgerService.getAllTransactions();
                         break;
+                    case 3:
+                        ledgerService.updateTransaction(sc);
+                        break;
                     default:
                         System.out.println("메뉴에 맞는 번호를 입력해주세요.");
                         System.out.println();

@@ -17,6 +17,17 @@ public class LedgerService {
     String description;
     long amount;
 
+    // ID로 거래찾기
+    public Transaction findById(int id){
+        for(Transaction transaction : transactions){
+            if(id == transaction.getId()){
+                return transaction;
+            }
+        }
+        System.out.println("해당하는 ID가 없습니다.");
+        return null;
+    }
+
     // 거래 내역 조회
     public void getAllTransactions() {
         for(Transaction transaction : transactions){

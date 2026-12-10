@@ -17,6 +17,15 @@ public class LedgerService {
     String description;
     long amount;
 
+    // 거래 내역 조회
+    public void getAllTransactions() {
+        for(Transaction transaction : transactions){
+            System.out.printf("%d번 항목: (%s) [%s] - %s %,d원, %s\n", transaction.getId(), transaction.getType().getName(), transaction.getCategory().getName(), 
+            transaction.getDescription(), transaction.getAmount(), transaction.getDate());
+        }
+        System.out.println();
+    }
+
     // 거래 내역 등록
     public void addTransaction(Scanner sc) {
         // 거래 유형 선택

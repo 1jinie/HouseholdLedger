@@ -8,7 +8,7 @@ import com.ledger.service.LedgerService;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        LedgerService lService = new LedgerService();
+        LedgerService ledgerService = new LedgerService();
         
         while (true) {
             System.out.println("========== 가계부 프로그램 ==========");
@@ -22,12 +22,16 @@ public class Main {
             System.out.print("메뉴를 선택하세요: ");
             try{
                 int selectMenu = sc.nextInt();
+                System.out.println();
                 switch (selectMenu) {
                     case 0:
                         System.out.println("프로그램을 종료합니다.");
                         return;
                     case 1:
-                        lService.addTransaction(sc);
+                        ledgerService.addTransaction(sc);
+                        break;
+                    case 2:
+                        ledgerService.getAllTransactions();
                         break;
                     default:
                         System.out.println("메뉴에 맞는 번호를 입력해주세요.");

@@ -1,16 +1,46 @@
 package com.ledger;
 
-import java.time.LocalDate;
+import java.util.InputMismatchException;
+import java.util.Scanner;
 
-import com.ledger.model.Category;
-import com.ledger.model.Transaction;
-import com.ledger.model.TransactionType;
+import com.ledger.service.LedgerService;
 
 public class Main {
     public static void main(String[] args) {
-        Transaction tr1 = new Transaction(TransactionType.INCOME, Category.SALARY, "월급", 3000000, LocalDate.now());
-        Transaction tr2 = new Transaction(TransactionType.EXPENSE, Category.FOOD, "맥도날드", 12000, LocalDate.now());
-        System.out.println(tr1);
-        System.out.println(tr2);
+        Scanner sc = new Scanner(System.in);
+        LedgerService lService = new LedgerService();
+        
+        while (true) {
+            System.out.println("========== 가계부 프로그램 ==========");
+            System.out.println("1. 거래 내역 등록");
+            System.out.println("2. 거래 내역 조회");
+            System.out.println("3. 거래 내역 수정");
+            System.out.println("4. 거래 내역 삭제");
+            System.out.println("0. 프로그램 종료");
+            System.out.println("=====================================");
+            System.out.println();
+            System.out.print("메뉴를 선택하세요: ");
+            try{
+                int selectMenu = sc.nextInt();
+                switch (selectMenu) {
+                    case 0:
+                        System.out.println("프로그램을 종료합니다.");
+                        return;
+                    case 1:
+                        lService.addTransaction(sc);
+                        break;
+                    default:
+                        System.out.println("메뉴에 맞는 번호를 입력해주세요.");
+                        System.out.println();
+                        continue;
+                }
+            } catch(InputMismatchException e){
+                System.out.println("잘못 입력하셨습니다. 다시 입력해주세요.");
+                System.out.println();
+                sc.next();
+                continue;
+            }
+            continue;
+        }
     }
 }

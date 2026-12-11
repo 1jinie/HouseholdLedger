@@ -282,4 +282,9 @@ public class LedgerService {
             }
         }
     }
+
+    // StatisticsService에서 사용 위한 Getter
+    public List<Transaction> geTransactions(){
+        return transactions;
+    }
 }

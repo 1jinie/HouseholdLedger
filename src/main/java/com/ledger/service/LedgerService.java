@@ -46,7 +46,7 @@ public class LedgerService {
             try {
                 System.out.println("1: 거래 유형, 2: 카테고리, 3: 내용, 4: 금액, 5: 날짜");
                 System.out.print("수정할 항목을 선택해주세요: ");
-                int selected = sc.nextInt();
+                int selected = sc.nextInt(); sc.next();
                 switch (selected) {
                     case 1:
                         if (tr.getType() == TransactionType.EXPENSE) {
@@ -63,7 +63,7 @@ public class LedgerService {
                                 System.out.println();
                                 System.out.print(
                                         "카테고리를 입력해주세요(1: 급여, 2: 식비, 3: 교통비, 4: 쇼핑, 5: 문화생활, 6: 의료비, 7:고정비, 8: 취미, 9: 공부, 10: 경조사, 0: 기타): ");
-                                int selectedCategory = sc.nextInt();
+                                int selectedCategory = sc.nextInt(); sc.next();
                                 System.out.println();
                                 switch (selectedCategory) {
                                     case 1 -> tr.setCategory(Category.SALARY);
@@ -155,7 +155,7 @@ public class LedgerService {
         while (true) {
             try {
                 System.out.print("선택할 항목의 ID를 입력하세요: ");
-                int id = sc.nextInt();
+                int id = sc.nextInt(); sc.next();
                 System.out.println();
                 for (Transaction transaction : transactions) {
                     if (id == transaction.getId()) {
@@ -195,7 +195,7 @@ public class LedgerService {
         while (true) {
             try {
                 System.out.print("거래 유형을 선택하세요(1:수입, 2:지출): ");
-                int selectedType = sc.nextInt();
+                int selectedType = sc.nextInt(); sc.next();
                 type = switch (selectedType) {
                     case 1 -> TransactionType.INCOME;
                     case 2 -> TransactionType.EXPENSE;
@@ -220,7 +220,7 @@ public class LedgerService {
             try {
                 System.out.print(
                         "카테고리를 입력해주세요(1: 급여, 2: 식비, 3: 교통비, 4: 쇼핑, 5: 문화생활, 6: 의료비, 7:고정비, 8: 취미, 9: 공부, 10: 경조사, 0: 기타): ");
-                int selectedCategory = sc.nextInt();
+                int selectedCategory = sc.nextInt(); sc.next();
                 category = switch (selectedCategory) {
                     case 1 -> Category.SALARY;
                     case 2 -> Category.FOOD;
@@ -251,13 +251,13 @@ public class LedgerService {
         }
         // 내용 입력
         System.out.print("내용을 입력하세요: ");
-        description = sc.next();
+        description = sc.nextLine();
         System.out.println();
         // 금액 입력
         while (true) {
             try {
                 System.out.print("금액을 입력하세요: ");
-                amount = sc.nextLong();
+                amount = sc.nextLong(); sc.next();
                 System.out.println();
                 break;
             } catch (InputMismatchException e) {

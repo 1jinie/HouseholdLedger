@@ -12,12 +12,17 @@ public class Transaction {
     private LocalDate date;
 
     public Transaction(TransactionType type, Category category, String description, long amount, LocalDate date){
+        validateAmount(amount);
         this.id = nextId++;
         this.type = type;
         this.category = category;
         this.description = description;
         this.amount = amount;
         this.date = date;
+    }
+
+    private void validateAmount(long amount){
+        if(amount < 0) throw new IllegalArgumentException("금액은 0보다 커야합니다.");
     }
 
     public int getId(){
@@ -53,6 +58,7 @@ public class Transaction {
     }
 
     public void setAmount(long amount){
+        validateAmount(amount);
         this.amount = amount;
     }
 

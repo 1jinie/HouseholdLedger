@@ -1,6 +1,7 @@
 package com.ledger.service;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
@@ -87,6 +88,7 @@ public class LedgerService {
                             } catch (InputMismatchException e) {
                                 System.out.println("잘못 입력하셨습니다. 확인 후 다시 입력해주세요.");
                                 System.out.println();
+                                sc.next();
                                 continue;
                             }
                         }
@@ -126,7 +128,7 @@ public class LedgerService {
                                 System.out.println("수정되었습니다.");
                                 System.out.println();
                                 break;
-                            } catch (Exception e) {
+                            } catch (DateTimeParseException e) {
                                 System.out.println("잘못 입력하셨습니다. 확인 후 다시 입력해주세요.");
                                 System.out.println();
                                 continue;
@@ -194,7 +196,7 @@ public class LedgerService {
         Category category;
         String description;
         long amount;
-        
+
         // 거래 유형 선택
         while (true) {
             try {
